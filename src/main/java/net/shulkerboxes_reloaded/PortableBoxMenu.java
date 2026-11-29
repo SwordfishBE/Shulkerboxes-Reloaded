@@ -23,7 +23,7 @@ public final class PortableBoxMenu extends ShulkerBoxMenu {
         for (int i = 27; i < slots.size(); i++) {
             Slot old = slots.get(i);
             if (old.container == inventory && old.getContainerSlot() == sourceSlot) {
-                Slot locked = new Slot(inventory, sourceSlot, old.x, old.y) {
+                Slot locked = new Slot(inventory, sourceSlot, old.x, old.y, old.getSection()) {
                     @Override public boolean mayPickup(Player player) { return false; }
                     @Override public boolean mayPlace(ItemStack stack) { return false; }
                 };

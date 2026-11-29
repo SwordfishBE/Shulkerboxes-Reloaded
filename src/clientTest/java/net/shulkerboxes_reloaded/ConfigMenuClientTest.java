@@ -33,7 +33,7 @@ public class ConfigMenuClientTest implements FabricClientGameTest {
 
     private void value(boolean value) {
         var entry = (BooleanListEntry) editor.getCategorizedEntries().values().iterator().next().getFirst();
-        if (entry.getValue() != value) ((Button) entry.children().getFirst()).onPress(new KeyEvent(32, 0, 0));
+        if (entry.getValue() != value) ((Button) entry.children().getFirst()).onPress(new KeyEvent(32, 0, 0, false));
         if (entry.getValue() != value) throw new AssertionError("Toggle did not change");
     }
 
