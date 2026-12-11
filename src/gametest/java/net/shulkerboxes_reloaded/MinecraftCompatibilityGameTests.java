@@ -11,7 +11,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 
 public class MinecraftCompatibilityGameTests {
     @GameTest
-    public void minecraftRangeIncludesSnapshotEightThroughFinalOnly(GameTestHelper h) throws Exception {
+    public void minecraftRangeIncludesSnapshotEightThrough26_4_1(GameTestHelper h) throws Exception {
         var metadata = FabricLoader.getInstance().getModContainer(ShulkerboxesReloaded.ID).orElseThrow()
                 .findPath("fabric.mod.json").orElseThrow();
         String range;
@@ -21,11 +21,11 @@ public class MinecraftCompatibilityGameTests {
         }
         var predicate = VersionPredicate.parse(range);
         for (String id : new String[] {"26.4-snapshot-8", "26.4-snapshot-9", "26.4-snapshot-10",
-                "26.4-pre-1", "26.4-rc-1", "26.4"}) {
+                "26.4-pre-1", "26.4-rc-1", "26.4", "26.4.1-pre-1", "26.4.1-rc-1", "26.4.1"}) {
             h.assertTrue(predicate.test(normalize(id)), "Metadata must accept " + id);
         }
         for (String id : new String[] {"26.3", "26.4-snapshot-1", "26.4-snapshot-6", "26.4-snapshot-7",
-                "26.4.1-pre-1", "26.4.1", "26.5-snapshot-1", "26.5", "27.1"}) {
+                "26.4.2-pre-1", "26.4.2", "26.5-snapshot-1", "26.5", "27.1"}) {
             h.assertFalse(predicate.test(normalize(id)), "Metadata must reject " + id);
         }
         h.succeed();
